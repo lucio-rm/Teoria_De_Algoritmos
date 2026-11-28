@@ -1,0 +1,29 @@
+"""
+
+--------------------------------------------------------------------------------
+[D&C - EJERCICIO 3] Busqueda en Matriz Ordenada por Filas y Columnas
+--------------------------------------------------------------------------------
+Sea M una matriz cuadrada de tamanio n x n (por simplicidad, se puede asumir que
+n es potencia de 2, o bien manejar cualquier n >= 1) en la cual todos los
+elementos son distintos y se cumple que:
+- Cada fila esta ordenada de forma estrictamente creciente de izquierda a derecha.
+- Cada columna esta ordenada de forma estrictamente creciente de arriba hacia abajo.
+
+Dado un valor objetivo x, implementar un algoritmo de division y conquista que
+determine si x se encuentra en la matriz M con una complejidad estrictamente
+mejor que O(n^2) (en particular, se busca lograr O(n^(log_2 3))).
+
+IMPORTANTE: Se esta evaluando especificamente Division y Conquista; no resolver
+mediante recorridos iterativos desde una esquina. Indicar la ecuacion de
+recurrencia y justificar adecuadamente la complejidad usando el Teorema Maestro.
+
+Pista: Al comparar x con el elemento central de la submatriz actual, pensar cual
+de los cuatro cuadrantes puede descartarse con total certeza.
+
+"""
+
+"""
+planteo:
+
+
+"""
