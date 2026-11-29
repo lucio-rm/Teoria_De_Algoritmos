@@ -61,5 +61,5 @@ ahora, por cada vertice del grafo y la suma de sus adyacentes, por un vertice i 
                           w∈ady(i) c'=0
 
 
-total de inecuaciones = |V| + |C| + |V| + |C| = 2|V| + 2|C|
+total de inecuaciones = |V| + |C| + |V| + |C| = 2|V| + 2|C| inecuaciones.
 """

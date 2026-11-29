@@ -70,5 +70,5 @@ min ( ∑  ∑ (X_i_j . (O_j + E_j)))
             i=0 i=0
 no se como hacer para que cuente continuamente hasta que haya un 0 (que no se use una maquina), y se reinicie de vuelta el contador. If? big M? idk.
 
-total de inecuaciones: |n| + |m|
+total de inecuaciones: |n| + |m| inecuaciones.
 """

@@ -76,5 +76,5 @@ A - B ≥ U
 
 
 total de inecuaciones (voy a contar los iguales (=), no creo que este bien. pero tiene uqe tener peso alguno).
-total: |n| + |I| + |m| + 2|m| = |n| + |I| + 3|m| . (es el minimo ¿?)
+total: |n| + |I| + |m| + 2|m| = |n| + |I| + 3|m| .inecuaciones. (es el minimo ¿?)
 """
