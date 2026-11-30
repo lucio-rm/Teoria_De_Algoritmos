@@ -208,4 +208,11 @@ Ahora, esto no lo hice (pero seguro en el parcial lo haga).
 Me conviene ordenar por posición de inicio tambien? solucionará el problema?
 
 O estamos frente a un problema que mediante un algoritmo Greedy, no es óptimo?
+
+
+
+
+
+
+Es literalmente un interval scheduling? wtf.
 """
