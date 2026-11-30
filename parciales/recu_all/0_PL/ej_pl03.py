@@ -44,10 +44,13 @@ cada medico:
 
 2. Variables
 
-- X_i_j: variable binaria entera. i ∈ n, j ∈ m
-Representa si el medico j trabaja en la hora i, la variable vale 1. En caso contrario, 0
-- A: varaible entera, va a representar las horas el medico que más trabaje 
-- B: varaible entera, va a representar las horas va a representar el medico que menos trabaje
+- X_i_k ∈ {0, 1}: variable binaria, ∀k ∈ {1..m}, i ∈ {1..n}
+Vale 1 si la tarea i se asigna al médico k, 0 si no.
+- A: variable continua
+Cota superior de la carga horaria (horas del médico que más trabaja)
+- B: variable continua
+Cota inferior de la carga horaria (horas del médico que menos trabaja)
+
 
 3. Funcion Objetivo
 minimizar la cantidad de horas que trabaja el medico que mas horas trabaja
@@ -59,22 +62,24 @@ min A
             m
 ∀i ∈ n,     ∑ X_i_j = 1
            j=0
-. Por cada par i, j de la lista de pares, no pueden estar asignadas al mismo medico. (pueden no estar asignadas ningunas a ese (que las dos valgan 0))
-                m
-∀ (i, j) ∈ I,   ∑ X_i_l + X_j_l ≤ 1
-               l=0
-. Por cada tarea i, tiene que estar en el conjunto de tareas que el medico j pueda realizar. (no se como decir el if i not in P_k)
-                        n
-∀k ∈ m,     ∑ (X_i_k) = ∑ (X_j_k)
-           i∈P_k       j=0
-se me ocurrio asi. la sumatoria de las tareas del conjunto que puedo realizar con el medico k, tiene que ser si o si igual a el total de tareas existentes. no tiene que ser distinto.
+. ningun medico puede recibir tareas para las que no está capacitado
+∀k ∈ {1..m}:    ∑ X_i_k = 0
+              i !∈ P_k
+. Ningun par de tareas incompatibles puede asignarse al mismo medico
+∀(i, j) ∈ I, ∀k ∈ {1..m}:   X_i_k + X_j_k ≤ 1
+. A es al menos la carga horaria de cada medico, y B es a lo sumo la carga horaria de cada medico
+                n
+∀k ∈ {1..m}:    ∑ d_i . X_i_k ≤ A
+               i=1
+                n
+∀k ∈ {1..m}:    ∑ d_i . X_i_k ≥ B
+               i=1
+. La diferencia entre el medico mas cargaco y el menos cargado no supera U
+A - B ≤ U
 
-. y eso, incheqeuable. no se si solo poner max o ponerlo asi.
-maximo(∀j ∈ m, ∑ X_i_j) = A
-minimo(∀j ∈ m, ∑ X_i_j) = B
-A - B ≥ U
+total de retricciones:
+n + m ecuaciones
+|I|.m + 2m + 1 inecuaciones
 
-
-total de inecuaciones (voy a contar los iguales (=), no creo que este bien. pero tiene uqe tener peso alguno).
-total: |n| + |I| + |m| + 2|m| = |n| + |I| + 3|m| .inecuaciones. (es el minimo ¿?)
+n + |I|.m + 3m + 1 restricciones totales.
 """
