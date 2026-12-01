@@ -33,5 +33,10 @@ El orden optimo es [A, B].
 """
 planteo:
 
-
+servidor que tiene que ejecutar los proceso de forma secuencia (sin pausas ni interrupciones)
+- n procesos 
+    cada proceso:
+    - t_i: el tiempo que tarda en ejecutarse
+    - w_i: su peso o prioridad economica
+    
 """
