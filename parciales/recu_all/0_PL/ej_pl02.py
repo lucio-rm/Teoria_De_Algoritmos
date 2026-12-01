@@ -45,8 +45,10 @@ planteo:
 
 tengo que saber en qué horas tiene que estar encendido cada servidor para satisfacer toda la demanda minimizando el costo total (op + enc)
 
-- X_i_m : Variable binaria entera que reprsenta 1 si el servidor m esta encendido en la hora i, 0 en caso contrario.
-- Y_m : Variable entera, que representa el valor de horas que estuvo encendido continuamente un servidor m.
+- X_i_j : Variable binaria entera, i∈{1..n}, j∈{1..m}
+Vale 1 si el servidor j está encendido en la hora i, 0 si esta apagado.
+- A_i_j : Variable binaria entera, ∀i∈{1..n}, j∈{1..m}
+Vale 1 si el servidor j realiza un encendido en la hora i (pasa de 0 en i-1 a 1 en i), 0 en caso contrario.
 
 
 3. Funcion Objetivo
@@ -57,18 +59,17 @@ min ( ∑  ∑ (X_i_j . (O_j + E_j)))
 
 
 4. Restricciones
+. En cada hora i se tiene que cubrir la demanda minima D_{i} 
+             m
+∀i ∈ {1..n}: ∑ C_j . X_i_j ≥ D_i
+            j=1
+. deteccion de encendido: si en la hora 1 esta prendido, paga encendido; para las horas que siguen, solo si esta prendido en i y apagado en i-1
+∀j ∈ {1..m}:   A_1_j ≥ X_1_j
+∀i ∈ {2..n}, ∀j ∈ {1..m}:   A_i_j ≥ X_i_j - X_(i-1)_j
+. ningun servidor puede estar encendido mas de K horas conescutivas; en toda ventana de K+1 horas seguidas puede estar prendido a lo sumo K veces, para K<n
+                       i+K
+∀j∈{1..m}, ∀i∈{1..n-K}: ∑ X_t_j ≤ K
+                       t=i
 
-. Por cada hora i, la sumatoria de la capacidad computacional de todas las máquinas tiene que ser mayor igual a la demanda requerida. El modelo va a forzar que haya cierta cantidad de maquinas j elegidas, porque sino X_i_j vale 0 y no suma ningun C_j.
-            m
-∀i ∈ n,     ∑ (C_j . X_i_j) ≥ D_i
-           j=0
-
-
-. La sumatoria de horas contiguas que un servidor m este prendido, tiene que ser menor igual a K.
-             n   n
-∀j ∈ m,      ∑   ∑ x_i_j ≤ K
-            i=0 i=0
-no se como hacer para que cuente continuamente hasta que haya un 0 (que no se use una maquina), y se reinicie de vuelta el contador. If? big M? idk.
-
-total de inecuaciones: |n| + |m| inecuaciones.
+total de restricicones: n + m.n + m(n-K) inecuaciones (con K<n)
 """

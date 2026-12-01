@@ -25,5 +25,21 @@ de los cuatro cuadrantes puede descartarse con total certeza.
 """
 planteo:
 
+- matriz nxn
+    . n potencia de 2
+    . todos los elem distintos
+    se cumple que:
+        - Cada fila esta ordenada de forma estrictamente creciente de izquierda a derecha.
+        - Cada columna esta ordenada de forma estrictamente creciente de arriba hacia abajo.
+.
+- valor objetivo x
+
+-------------
+
+complejidad a buscar: O(n^(log_2 3))
+eso es:
+o uso el karatsuba offman
+
+o tengo que hacer 2 llamados rescursivos y partir el problema en 3.
 
 """

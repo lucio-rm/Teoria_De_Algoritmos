@@ -27,39 +27,32 @@ planteo:
 1. Datos y Constantes:
 
 - grafo G = (V, E)
-- constante entera C
+- constante entera positiva C
 
 2. Variables:
 
-- V_{i}{c} = variable binaria entera ∈ [0, 1], i ∈ V, c ∈ C
-la cual va a valer 1 si el vertice i lo pude colorear con el color C, 0 en caso contrario.
+- X_{v}{c} = variable binaria entera ∈ {0, 1}, v ∈ V, c ∈ C
+la cual va a valer 1 si el vertice v lo pude colorear con el color c, 0 en caso contrario.
 
-- X_{i} = variable entera ∈ N⁺, i ∈ V
-va a representar la cantidad de "relajaciones", permisos de conflictos que dejé pasar para el vertice i.
+- Y_{u}{v} = variable binaria entera ∈ {0, 1}, ∀ (u, v) ∈ E
+Vale 1 si la arista (u, v) está en conflicto (ambos extremos tienen el mismo color), 0 si no.
 
 
 3. Funcion Objetivo:
 
-min ( ∑ X_{i} )
-     i∈V
+min ( ∑ Y_{u}{v} )
+    (u,v)∈ E
 El objetivo va a ser minimizar la cantidad total de aristas en conflicto.
 
 
 4. Restricciones:
-En mi vertice i con todos sus adyacentes:
-- PUEDEN elegirse uno y otro si:
-    - si son distinto color existente (c y c+1 ∀ c+1 ≤ C)
-    - si la relajacion lo permite
-
-por cada vertice del grafo, la suma de ese mismo con los adyacentes que tengan el mismo color, tienen que estar ligados a la cantidad de relajaciones. que la idea posterior va a ser minimizarlo.
-∀i∈V, ∀c∈C   V_{i}{c} + ∑ V_{w}{c} ≤ X_{i}
-
-
-ahora, por cada vertice del grafo y la suma de sus adyacentes, por un vertice i con un color C, la suma de todos sus adyacentes con cualquier color ∈ C, tienen que poder ser coloreados/elegidos. Eso significa que la suma de un vertice i con un color c y sus adyacentes con otros colores, tiene que ser a lo sumo igual a la cantidad de adyacentes + 1.
-                                   C
-∀i∈V, ∀c∈C,     V_{i}{c} +    ∑    ∑   (V_{w}{c'}) ≥ |len(ady)| + 1 
-                          w∈ady(i) c'=0
+. Cada vertices se pueed pinter con exactamente 1 color
+        C
+∀v∈V:   ∑ X_{v}{c} = 1
+       c=1
+. Si dos vertices adyacentes reciben el mismo color c, la arista queda marcada en conflicto
+∀(u, v) ∈ E, ∀c∈{1..C}:     X_{u}{c} + X_{v}{c} - 1 ≤ Y_{u}{v}
 
 
-total de inecuaciones = |V| + |C| + |V| + |C| = 2|V| + 2|C| inecuaciones.
+total de inecuaciones = |V| ecuaciones + |E|.C inecuaciones = 2|V| + |E|.C inecuaciones.
 """

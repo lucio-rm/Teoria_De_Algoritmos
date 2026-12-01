@@ -41,39 +41,35 @@ cada senstor i:
 
 - X_i_j: variable binaria entera. i ∈ n, j ∈ k
 Representa si el sensor i esta conectado con la estacion j. Valor 1 en ese caso, 0 en caso contrario.
-
-- A_i_j: variable entera positiva. va a representar la distancia del cable entre cada estacion--sensor. i ∈ n, j ∈ k.
+- u_j ∈ R: Variable continua ∀j∈{1..k}
+Representa la posicion en kilometros donde se ubica la estacion j
+- D_i ∈ R: Variable continua ∀i∈{1..n}
+Representa la longitud de cable que une el sensor i con su estacion asignada
 
 
 3. Funcion Objetivo
 . Por cada estacion, sumo las distancias que estan conectadas a los sensores (las que no tienen valor 0). y minimizo esa selección.
-      k   n
-min ( ∑   ∑ A_i_j )
-     j=0 i=0
+       n
+min (  ∑ D_i )
+      i=1
 
 
 
 4. Restricciones
 
-∀ A_i_j ∈ [0, inf] (#nota: no se si esto falta aclararlo. pero por las dudas.)
-
-
-. Todos los sensores tienen que estar conectados.
-      k   n
-    ( ∑   ∑ X_i_j ) ≥ n
-     j=0 i=0
+. cada estacion se ubica dentro del [p1, pn]
+∀j∈{1..k}:  p1 ≤ u_j ≤ p_n
 . No puede haber más de una estacion conectada con un sensor.
         k
 ∀i∈n,   ∑ X_i_j = 1
        j=0
-. Si el sensor i esta conectado a la estacion j, calculo su distancia y se la aplico a ese mismo A_i_j
-      k   n
-    ( ∑   ∑ (X_i_j . (p_i - u_j)) ) = A_i_j
-     j=0 i=0
+. Si el sensor i esta conectado a la estacion j, se fuerza D_i ≥ P-i - u_j y D_i ≥ u_j - p_i; si X_i_j = 0, el termino - M vuelve las dos cotas ≤ 0, desactivandolas
+∀i∈{1..n}, ∀j∈{1..k}:   D_i ≥ (p_i - u_j) - M . (1-X_i_j)
+
+∀i∈{1..n}, ∀j∈{1..k}:   D_i ≥ (u_j - p_i) - M . (1-X_i_j)
 
 
-total de inecuaciones: |n| inecuaciones.
 
-(#nota: again, misma question. tendría que importar todas las sumatorias que estoy haciendo. sino no tiene ningun puto sentido)
-(#sigo: y , en el parcial, seguramente me tomen las que tengan un '=', no?)
+total de inecuaciones: n ecuaciones + (2k + 2nk) inecuaciones = n + 2k + 2nk restricciones.
+
 """

@@ -45,41 +45,34 @@ por cada cliente i∈[1, n]
 
 2. Variables
 
-- X_i_j: variable binaria entera. i ∈ m, j ∈ n
-Obtiene el valor 1 si el deposito i abastece al cliente j. 0 en caso contrario.
-- Y_i: variable binaria entera. i ∈ m
-Representa si el deposito i esta abierto (valor 1) o no (valor 0).
-- A: variable entera positiva que representa el costo total.
-
+- X_i_j: variable binaria entera. i ∈ n, j ∈ m
+Obtiene el valor 1 si el cliente i es abastecido por el deposito j, 0 si no.
+- Y_j: variable binaria entera. i ∈ m
+Representa si el deposito j esta abierto (valor 1) o no (valor 0).
 
 
 3. Funcion Objetivo
-
-min (A)
+Minimizar la suma de costos fijos de apertura y costos de envio
+        m             n   m
+min (   ∑ F_j . Y_j + ∑   ∑ c_i_j . X_i_j   )
+       j=1           i=1 j=1
 
 
 4. Restricciones
-. La sumatoria de todos los depositos que esten abiertos, con el costo de apertura que llegó + el costo de envio para abastecer al cliente (si es que es), va a ser el costo total. 
-    m            m  n
-    ∑  Y_i.F_i + ∑  ∑ (X_i_j . c_{j, i})= A
-   i=0          i=0 j=0
+
 . Por cada cliente, su demanda va a tener que ser abastecida por un solo deposito.
         m
-∀j∈n:   ∑ X_i_j = 1
-       i=0
-. Por cada cliente, el deposito elegido con su capacidad maxima para despachar tiene que ser mayorIgual a la demanda del cliente
-        m
-∀j∈n:   ∑ (X_i_j . C_i) ≥ d_j
-       i=0
-. Por cada deposito, la suma de las demandas cubiertas por ese deposito tiene que ser menor igual a la capacidad maxima (y mayor igual a la minima)
-        n
-∀i∈m:   ∑ (X_i_j . d_j) ≤ C_i
+∀i∈n:   ∑ X_i_j = 1
        j=0
-        n
-∀i∈m:   ∑ (X_i_j . d_i) ≥ L_j
-       j=0
+. Si el deposito j esta abierto, no supera C_j; si esta cerrado, obliga a que todos sus X_i_j sean 0 (porque d_i > 0)
+                n
+∀j ∈ {1..m}:    ∑ d_i . X_i_j ≤ C_j . Y_j
+               i=1
+. si se abre, despacha al menos L_j; si no se abre, pide ≥ 0 que se cumpla
+                n
+∀j ∈ {1..m}:    ∑ d_i. x_i_j ≥ L_j. Y_j
+               i=1
 
 
-total de inecuaciones: |n| + |n| + |m| + |m| = 2|n| + 2|m| inecuaciones.
-(#nota: la primer ecuacion (no inecuacion i guess), la cuento? yo tengo entendido que solo cuento las que tienen el: ∀. es correcto eso? o es algo mas complejo el saber cual contar y cuales no?)
+total de restricciones: n ecuaciones + 2m inecuaciones = n + 2m restricciones.
 """
