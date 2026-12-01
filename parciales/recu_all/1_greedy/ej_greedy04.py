@@ -82,25 +82,83 @@ def bonos_empleados(empleados, calificaciones):
     visitados = set()
     for pos in posiciones_min:
         visitados.add(pos) # mas que 1 bono no van a conseguir.
-        izq_pos, der_pos = (pos, pos)
-        posiciones_min = (izq_pos, der_pos) # lo parto en dos
+        izq_pos, der_pos = [pos, pos]
+        posiciones_min = [izq_pos, der_pos] # lo parto en dos
 
     while len(visitados) < n:
-        for izq, der in posiciones_min:
+        for i, (izq, der) in enumerate(posiciones_min):
             nuevo_izq = izq-1
             nuevo_der = der-1
-
+            """
+            Secuencia:
+            voy al siguiente (sea izq/der aplico lo mismo)
+                . está visitado?
+                    . si => (significa que se cruzó con otros índices). 
+                        . no hago nada
+                    . no
+                        si es mayor a cal[anterior]
+                            . sumo bonus[anterior] +1
+                        si no, significa que es menor o igual al anterior.
+                            . no hago nada.
+                        
+                        . si el siguiente +1
+                            . esta visitado =>
+                                . es mayor a siguiente => su bonus tiene que ser mayor al siguiente. 
+                                . es menor igual => lo dejo asi.
+                            . no esta visitado
+                                . no hago nada.
+            ahora aplico la logica con los dos indices.
+            """
             if nuevo_izq not in visitados and nuevo_izq >= 0:
-                # sé que es un empleado que no visité por el momento.
-                
+                if calificaciones[nuevo_izq] > calificaciones[izq]:
+                    BONOS[nuevo_izq] = BONOS[izq] + 1
+
+                posible_i = nuevo_izq + 1
+                if (posible_i) in visitados and posible_i >= 0:
+                    if calificaciones[posible_i] > calificaciones[nuevo_izq]:
+                        if BONOS[posible_i] <= BONOS[nuevo_izq]:
+                            BONOS[posible_i] = BONOS[nuevo_izq] + 1 # si o si tiene que tener mayor bonos a sus vecinos del cual es mayor calificacion.
+            
+            if nuevo_der not in visitados and nuevo_der <= n:
+                if calificaciones[nuevo_der] > calificaciones[izq]:
+                    BONOS[nuevo_der] = BONOS[izq] + 1
+                posible_d = nuevo_der + 1
+                if (posible_d) in visitados and posible_d <= n:
+                    if calificaciones[posible_d] > calificaciones[nuevo_der]:
+                        if BONOS[posible_d] <= BONOS[nuevo_der]:
+                            BONOS[posible_d] = BONOS[nuevo_der] + 1 # si o si tiene que tener mayor bonos a sus vecinos del cual es mayor calificacion.
+
+            visitados.add(nuevo_izq)
+            visitados.add(nuevo_der)
+            # actualizo las posiciones para la próxima vez que el for se ejecute
+            posiciones_min[i] = nuevo_izq
+            posiciones_min[i] = nuevo_der
+
+    return BONOS
+
 
 """
 Justificacion de la Complejidad y Optimalidad:
-
-Complejidad temporal:
+Siendo n la cantidad de empleados y de calificaciones,
+Complejidad temporal: O(n)
 . encuentro el mínimo -> O(n)
 . recorro para saber por qué índices empezar -> O(n)
+. el while con el for adentro ---> como mucho van a visitar n elementos -> O(n)
 
 
+Complejidad espacial: O(n)
+Como mucho se van a guardar en todos los arreglos creados, N elementos.
+
+
+
+OPTIMALIDAD:
+alta paja, ya tengo el cerebro quemado.
+
+pero no se me ocurrió ningun contraejemplo. y como soy un chad seguro es óptimo.
+
+
+
+¿ Por qué es Greedy ?
+Porque en el estado local (con las posiciones de los mínimos), elijo el óptimo local (subir uno de BONO solo si es mayor, y subirle al de 2 posiciones a la derecha más solo si me lo dice la calificacion), aplicando esa misma Regla Greedy: Subir 1 Bono si es mayor al anterior, subir el Bono del siguiente sólo si es mayor al actual. En la sucesión de óptimos locales, logro el óptimo global (que termina siendo, mandar la menor cantidad de BONOS a cada uno de los empleados en su orden elegido).
 """
 
