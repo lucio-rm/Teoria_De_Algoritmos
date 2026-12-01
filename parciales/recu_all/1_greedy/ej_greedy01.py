@@ -147,3 +147,14 @@ Porque por la secuencia de cada óptimo local (optimo local = el proyecto del in
 
 
 """
+
+
+
+
+"""
+Correcciones:
+
+* **Ej 1 (Deadlines y Ganancias — Óptimo en $O(n \log n)$):**
+Cada deadline mayor a $n$ equivale a $n$ (nunca podés hacer más de $n$ proyectos). Agrupás los proyectos por `min(d_i, n)` y recorrés los días **hacia atrás** desde `t = n` hasta `1`. En cada día `t`, metés en un **Max-Heap** todos los proyectos que vencen en `t` y desencolás el de **mayor ganancia** para hacerlo ese día. (Cero "arrepentimientos", 100% Greedy, $O(n \log n)$).
+
+"""

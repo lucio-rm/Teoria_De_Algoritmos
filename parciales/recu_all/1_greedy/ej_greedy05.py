@@ -40,3 +40,17 @@ servidor que tiene que ejecutar los proceso de forma secuencia (sin pausas ni in
     - w_i: su peso o prioridad economica
     
 """
+
+
+
+"""
+Corrección:
+
+* **Ej 5 (Cola `w_i * C_i` — Óptimo en $O(n \log n)$):**
+Ordenar por ratio `w_i / t_i` de mayor a menor.
+* *Exchange Argument (guardate este molde para el miércoles):* Si en un óptimo hay dos procesos adyacentes $A$ antes que $B$ con $w_A/t_A < w_B/t_B$ (o sea $w_A t_B < w_B t_A$), al intercambiarlos ningún otro proceso cambia su tiempo de fin, y el costo cambia en $\text{Costo}_{BA} - \text{Costo}_{AB} = w_A t_B - w_B t_A < 0$. Mejora estrictamente el costo $\implies$ absurdo.
+
+
+
+
+"""

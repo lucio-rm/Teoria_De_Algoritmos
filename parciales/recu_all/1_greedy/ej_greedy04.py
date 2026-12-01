@@ -162,3 +162,23 @@ pero no se me ocurrió ningun contraejemplo. y como soy un chad seguro es óptim
 Porque en el estado local (con las posiciones de los mínimos), elijo el óptimo local (subir uno de BONO solo si es mayor, y subirle al de 2 posiciones a la derecha más solo si me lo dice la calificacion), aplicando esa misma Regla Greedy: Subir 1 Bono si es mayor al anterior, subir el Bono del siguiente sólo si es mayor al actual. En la sucesión de óptimos locales, logro el óptimo global (que termina siendo, mandar la menor cantidad de BONOS a cada uno de los empleados en su orden elegido).
 """
 
+"""
+Corrección:
+
+* **Ej 4 (Bonos en Fila — Óptimo en $O(n)$):**
+Dos pasadas, 8 líneas:
+```python
+bonos = [1] * n
+for i in range(1, n):
+    if cal[i] > cal[i - 1]:
+        bonos[i] = bonos[i - 1] + 1
+for i in range(n - 2, -1, -1):
+    if cal[i] > cal[i + 1]:
+        bonos[i] = max(bonos[i], bonos[i + 1] + 1)
+
+```
+
+
+*Por qué es óptimo:* Cada pasada asigna el mínimo estrictamente necesario para respetar al vecino de un lado; cualquier solución válida necesita al menos `bonos[i]` en cada posición.
+
+"""

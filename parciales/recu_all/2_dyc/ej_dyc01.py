@@ -117,3 +117,13 @@ y log_{B}(A) = C, 0 = 0, estamos en el 2do caso. lo cual queda como:
 T(n) = θ(n^0 . log^(0+1) (n)) => complejidad temporal final: θ(log(n))
 
 """
+
+
+"""
+Corrección:
+
+
+* **Ej 1 (Elemento Solitario):** Tenés 3 bugs rápidos de evitar: `arreglo[n]` en el caso base (es `arreglo[0]`), llamada inicial con `n` en vez de `n - 1`, y los `if` de `condicion` invertidos (si `medio` es par y `arr[medio] == arr[medio+1]`, todo a la izquierda está emparejado $\implies$ vas a la **derecha** `medio + 2`; si no, el solitario es `medio` o está a la izquierda $\implies$ buscás en `[ini, medio]`, sin descartar `medio`!). Además, **la complejidad espacial es $O(\log n)$ por el call stack**, no $O(1)$, y acordate de escribir la ecuación de recurrencia **antes** del código.
+
+
+"""

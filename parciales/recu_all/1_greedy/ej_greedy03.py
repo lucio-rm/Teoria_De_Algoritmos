@@ -122,3 +122,17 @@ La regla Greedy es elegir siempre los caminos que empiezan con desde las hojas d
 En la sucesión de óptimos locales, se logra el óptimo global, que es encontrar la menor cantidad de caminos disjuntos.
 
 """
+
+"""
+Correccion:
+
+* **Ej 3 (Caminos Disjuntos en Árbol — Óptimo en $O(V)$):**
+Peeling bottom-up (o post-order desde una raíz cualquiera). Cada nodo recibe caminos "abiertos" que suben desde sus hijos:
+* Si recibe **0 o 1** camino abierto, sigue subiendo ese camino hacia su padre.
+* Si recibe **$\ge 2$** caminos abiertos, **une 2 de ellos pasando por él** (cerrando 1 camino completo y desconectándose de su padre) y cierra el resto como caminos terminados.
+* *Por qué es óptimo:* Un nodo solo puede participar en 1 camino (usar a lo sumo 2 aristas); unir 2 ramas hijas ahorra 1 camino sin desperdiciar aristas hacia arriba.
+
+
+
+
+"""
