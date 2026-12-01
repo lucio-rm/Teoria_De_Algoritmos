@@ -26,5 +26,62 @@ Ejemplos:
 """
 planteo:
 
+dos arreglos ordenados de manera ascendente y sin elementos repetidos
+A-> n elementos
+B-> m elementos
+
+- k: entero / 1 <= k <= n+m
+
+-------------
+
+lo que tengo pensado es:
+
+logk siempre es descartar la mitad de subproblemas. 
+pero es en base k, entonces?
+
+
+lo que tengo pensado es:
+
+voy al medio: 
+c = n+m
+mid = (c) // 2
+
+si desde mid-iniA + mid-iniB no hay elementos suficientes para el indice i, tengo que descartar el lado derecho.
+
+"""
+
+
+def k_elemento(A, B, k):
+    if not A and not B: 
+        return 0
+
+    m = len(B)
+    n = len(A)
+    return dyc_k_elem(A, B, k, 0, n, 0, m)
+
+
+def dyc_k_elem(A, B, k, iniA, finA, iniB, finB):
+    if iniA >= finA and finB >= iniB:
+        return A[iniA] if iniA==finA else B[iniB] # SIEMPRE QUE QUEDE UN ELEMENTO
+
+    medio = (((iniA + finA) // 2)+((iniB + finB) // 2)) // 2
+
+    elemA = finA - medio if medio < finA else 0
+    elemB = finB - medio if medio < finB else 0
+
+    if elemA + elemB < k:
+        # descarto lado izquierdo
+        return dyc_k_elem(A, B, k, medio+1, finA, medio+1, finB)
+    else:
+        # descarto lado derecho
+        return dyc_k_elem(A, B, k, iniA, medio-1, iniB, medio-1)
+
+
+"""
+Justificacion de la complejidad:
+# alta paja.
+complejidad espacial: O(1)
+
+
 
 """
