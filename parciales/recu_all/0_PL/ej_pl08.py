@@ -26,5 +26,49 @@ Indicar la cantidad de inecuaciones definidas en el modelo.
 """
 planteo:
 
+1. Datos y Constantes
 
+- n charlas
+    - cada charla i con un 
+        . s_i: inicio 
+        . f_i: horario de fin
+        . d_i: duracion (f_i - s_i = d_i)
+    - solapamientos(i): devuelve el conjunto de charlas que se solapan con la charla i
+- m aulas
+- U: constante de la cual la diferencia entre el tiempo total de ocupacion del aula mas usada y del aula menos usada no puede superar.
+
+~ minimizar el tiempo total de ocupacion (la suma de duraciones de las charlas asignadas) del aula que mas tiempo quede ocupada.
+
+
+2. Variables
+
+X_i_m: variable binaria ∈ {1, 0}, i ∈ [1, n] , m ∈ [1, m]
+Obtiene el valor 1 si la charla i se realizo en el aula m, 0 en caso contrario.
+A_m: variable entera ∈ {1..m}
+Va a representar el aula que más tiempo quede ocupada.
+
+
+3. Funcion Objetivo
+El objetivo va a ser minimizar el tiempo total de ocupacion (la suma de duraciones) de las charlas que se den en el aula que mas tiempo quede ocupada.
+      n
+min ( ∑ ( X_{i}{A_m} . d_i ) )
+     i=1
+
+
+4. Restricciones
+. el aula que mas tiempo quede ocupada va a terminar siendo la sumatoria de todas las aulas que tengan mas charlas.
+             n
+∀j∈{1..m}:   ∑ X_i_m = A_m
+            i=1
+. en cada aula, solo puede tener charlas que sean compatibles.
+∀i∈{1..n}, ∀j∈{1..m}:   ∑ X_k_m ≤ len(solapamientos(i))
+                    k∉solapamientos(i)
+. todas las charlas tienen que estar cubiertas
+             m
+∀i∈{1..n}:   ∑ X_i_j = 1
+            j=1
+.
+
+
+total de restricciones = j ecuaciones + i.j inecuaciones + i ecuaciones = i+j+i.j restricciones.
 """
