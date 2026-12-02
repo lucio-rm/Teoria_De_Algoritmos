@@ -134,3 +134,35 @@ Porque en el estado actual (hoja en la que estoy parado / desencolado), me fijo 
 
 
 """
+
+"""
+CORRECCIONES:
+ Tres correcciones clave sobre el tuyo: 
+ (1) un árbol NO tiene máximo 4 adyacentes (puede ser una estrella de grado $V-1$), pero igual es $O(V)$ porque la suma de grados en un árbol es $2\vert{}E\vert{} = 2(V-1)$; 
+ (2) un nodo aislado (grado == 0) no tiene aristas que vigilar, así que no lleva cámara; 
+ (3) no marques como cubiertos a los vecinos del padre (ady), porque esos vecinos todavía tienen otras aristas sin cubrir —solo marcá como eliminados a la hoja y a su padre (vecino), y bajá el grado de los vecinos del padre.   
+"""
+from collections import deque
+
+def vigilancia_tuneles(arbol):
+    grados = {v: len(arbol.adyacentes(v)) for v in arbol.obtener_vertices()}
+    hojas = deque(v for v, g in grados.items() if g == 1)
+    eliminados = set()
+    camaras = []
+
+    while hojas:
+        hoja = hojas.popleft()
+        if hoja in eliminados or grados[hoja] == 0:
+            continue
+        # Busco su unico vecino activo (su padre)
+        padre = next(w for w in arbol.adyacentes(hoja) if w not in eliminados)
+        camaras.append(padre)
+        eliminados.add(padre)
+        for ady in arbol.adyacentes(padre):
+            if ady not in eliminados:
+                grados[ady] -= 1
+                if grados[ady] == 1:
+                    hojas.append(ady)
+                elif grados[ady] == 0:
+                    eliminados.add(ady)
+    return camaras
