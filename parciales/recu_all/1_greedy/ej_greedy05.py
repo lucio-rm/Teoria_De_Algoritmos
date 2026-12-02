@@ -82,6 +82,17 @@ justificar; si no, dar un contraejemplo.
 """
 planteo:
 
+- n procesos
+    . cada proceso:
+        - t_i: el tiempo que tarda en ejecutarse
+        - w_i: su peso o prioridad economica
+.
+
+si el proceso i termina en C_i, el costo de espera de ese proceso tiene que ser w_i * C_i
+
+
+~ implemenetar algoritmo greedy que diga el orden que tienen que ejecutarse los procesos para minimizar la suma total de costos de espera (sum de w_i*C_i)
+
 
 
 """
