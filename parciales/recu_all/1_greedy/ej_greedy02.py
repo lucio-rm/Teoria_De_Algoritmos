@@ -216,3 +216,11 @@ O estamos frente a un problema que mediante un algoritmo Greedy, no es óptimo?
 
 Es literalmente un interval scheduling? wtf.
 """
+
+
+"""
+Correccion:
+* **Ej 2 (Cámaras `[0, L]` — Óptimo en $O(n \log n)$):**
+Ordenás las cámaras por inicio `a_i` ascendente. Mantenés `cubierto = 0` y un índice `i = 0`. Mientras `cubierto < L`: mirás todas las cámaras con `a_i <= cubierto` (avanzando `i` sin volver atrás) y elegís la de **máximo `b_i**`. Si `mejor_b <= cubierto`, hay hueco $\implies$ devolvés `[]`. Sino, agregás esa cámara y hacés `cubierto = mejor_b`. Complejidad: $O(n \log n)$ del sort + $O(n)$ del recorrido.
+
+"""

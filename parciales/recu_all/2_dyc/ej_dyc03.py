@@ -43,3 +43,9 @@ o uso el karatsuba offman
 o tengo que hacer 2 llamados rescursivos y partir el problema en 3.
 
 """
+
+"""
+Corrección:
+
+* **Ej 3 (Matriz ordenada):** Ojo con el Teorema Maestro: $O(n^{\log_2 3})$ significa **3 llamados recursivos** ($A=3$) de tamaño **$n/2$** ($B=2$), no al revés. Comparás `x` con el centro y descartás 1 de los 4 cuadrantes (el inferior-derecho si `x < centro`, o el superior-izquierdo si `x > centro`).
+"""

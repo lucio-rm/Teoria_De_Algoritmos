@@ -85,3 +85,11 @@ complejidad espacial: O(1)
 
 
 """
+
+
+"""
+Correccion:
+
+* **Ej 2 (K-ésimo de dos arreglos):** No podés promediar los índices de `A` y `B` sin comparar sus valores. Comparás `A[iniA + k//2 - 1]` vs `B[iniB + k//2 - 1]`: el menor de los dos descarta su bloque de `k//2` elementos y recursás con `k - descartados` ($T(k) = T(k/2) + O(1) \implies O(\log k)$).
+
+"""

@@ -21,4 +21,36 @@ peso 10, al elegir A = {1} y B = {2, 3} cruzan el corte las aristas (1,2) y
 planteo:
 
 
+1. Datos y Constantes
+
+- grafo G = (V, E)
+    - cada arista e = (u, v) tiene un peso positivo w(e)
+
+
+2. Variables
+
+- g_v: variable continua. "ganancia que aporta v por sus aristas que cruzan". v ∈ V.
+- X_v: variable binaria entera ∈ {1, 0} . v ∈ V
+Tiene valor 1 si el vertice pertenece al conjunto A. 0 en caso contrario (y pertenece al conjunto B).
+- M: Constante de valor = |V| + 1.
+
+
+3. Funcion Objetivo
+
+max (∑ g_v).1/2 (el 1medio porque es un grafo no dirigido)
+   v∈V
+
+
+
+4. Restricciones
+
+. si v pertenece a A, gana la suma de pesos de sus vecinos que están en B. si X_v = 1, el primer techo vale exactamente lo que gana v. pero si X_v = 0, es eprimer techo tiene que desactivarse para no influir en el segundo techo
+∀v∈V,   ∑ w(v, u).(1-x_u) + M.(1-X_v) ≥ g_v
+       u∈ady(v)
+
+∀v∈V,   ∑ w(v, u).(x_u) + M.(X_v) ≥ g_v
+       u∈ady(v)
+
+
+total de inecuaciones: 2|V|
 """
