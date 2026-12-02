@@ -119,3 +119,15 @@ def evacuacion(pesos, C):
             botes.append((pesos_ord[der],))
         der -= 1
     return botes
+
+
+
+
+"""
+Justificacion Optimalidad:
+
+
+
+
+
+"""
