@@ -32,7 +32,8 @@ planteo:
 - g_v: variable continua. "ganancia que aporta v por sus aristas que cruzan". v ∈ V.
 - X_v: variable binaria entera ∈ {1, 0} . v ∈ V
 Tiene valor 1 si el vertice pertenece al conjunto A. 0 en caso contrario (y pertenece al conjunto B).
-- M: Constante de valor = |V| + 1.
+- M: Constante de valor = ∑ w(e)
+                         e∈E
 
 
 3. Funcion Objetivo

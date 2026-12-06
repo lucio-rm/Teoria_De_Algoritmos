@@ -44,29 +44,27 @@ planteo:
 
 X_i_m: variable binaria ∈ {1, 0}, i ∈ [1, n] , m ∈ [1, m]
 Obtiene el valor 1 si la charla i se realizo en el aula m, 0 en caso contrario.
-A_m: variable entera ∈ {1..m}
+A: variable entera ∈ R
 Va a representar el aula que más tiempo quede ocupada.
+B: variable entera ∈ R
+Va a representar el aula que menos tiempo quede ocupada.
 
 
 3. Funcion Objetivo
 El objetivo va a ser minimizar el tiempo total de ocupacion (la suma de duraciones) de las charlas que se den en el aula que mas tiempo quede ocupada.
-      n
-min ( ∑ ( X_{i}{A_m} . d_i ) )
-     i=1
+min A
 
 
 4. Restricciones
 . el aula que mas tiempo quede ocupada va a terminar siendo la sumatoria de todas las aulas que tengan mas charlas.
-             n
-∀j∈{1..m}:   ∑ X_i_m = A_m
-            i=1
-. en cada aula, solo puede tener charlas que sean compatibles.
-∀i∈{1..n}, ∀j∈{1..m}:   ∑ X_k_m ≤ len(solapamientos(i))
-                    k∉solapamientos(i)
-. todas las charlas tienen que estar cubiertas
-             m
-∀i∈{1..n}:   ∑ X_i_j = 1
-            j=1
+blablalab
+
+big m solapamientos
+
+A-B <= U
+
+todo menorigual a A
+todo mayorigual a B
 .
 
 

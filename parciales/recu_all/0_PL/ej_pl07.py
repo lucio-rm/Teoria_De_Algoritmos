@@ -41,12 +41,13 @@ planteo:
 
 X_i: variable binaria ∈ {0, 1}. i ∈ [0, n]
 valor 1 si Sebastian trabaja el dia i, 0 en caso contrario.
-
+A_i: variable binaria ∈ {0, 1}. i ∈ [0, n]
+valor 1 si en el dia i-1 no se trabajo y en el dia i si. 0 en caso contrario
 
 3. Funcion Objetivo
 Quiero maximizar la ganancia neta total (ganancias de los dias que si trabajo - los costos de incio (que hoy si trabajo && ayer no trabaje))
       n
-max ( ∑ [ (X_i . g[i]) - ((X_i - X_{i-1}).C) ] )
+max ( ∑ [ (X_i . g[i]) - (A_i.C) ] )
      i=1
 
 
@@ -55,6 +56,9 @@ max ( ∑ [ (X_i . g[i]) - ((X_i - X_{i-1}).C) ] )
                i+K
 ∀ i ∈ {1..n},   ∑ X_j ≤ K
                j=i
+. saber si no trabajó el dia anterior y en el hoy si
+        X_0 = 0
+∀i∈{1..n}:      A_i ≥ X_i - X_{i-1}
 
-total de restricciones: n inecuaciones.
+total de restricciones: 2n inecuaciones.
 """

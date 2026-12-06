@@ -89,3 +89,11 @@ Eso es absurdo, porque al desencolar constantemente de un heap donde la priorida
 Porque en el estado actual (con los dos menores archivos), busco mi óptimo local aplicando mi Regla Greedy: Por cada 2 archivos que desencolo del heap, avariciosamente los fusiono sin importar los que siguen , y lo encolo al heap el archivo fusionado. En la sucesión de óptimos locales, se logra el óptimo global (que es, indeed, llegar a un archivo único que es un conjunto de la fusión de todos los anteriores).
 
 """
+
+
+"""
+CORRECCIONES:
+Solo acordate de usar heapq (heapify, heappop, heappush) y acumular costo_total += nuevo en vez de devolver heap.pop(). 
+Y en la justificación de "por qué es Greedy", agregá explícitamente que el estado cambia en cada paso (al aparecer un archivo nuevo de tamaño $X+Y$), por lo que no alcanza con ordenar al principio y se usa un Min-Heap para elegir siempre los dos menores del estado actual.   
+
+"""

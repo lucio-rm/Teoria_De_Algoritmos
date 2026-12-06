@@ -23,12 +23,12 @@ def obtiene_nota_acta(nex, nfi):
 # =====================================================================
 mis_notas = {
     "Dyc": "B-",
-    "Greedy": "R",
+    "Greedy": "B",
     "Backtracking": "R",
     "Programación Dinámica": "B=",
     "Programación Lineal": "M",
     "Flujo": "B",
-    "Reducciones": "R"
+    "Reducciones": "B"
 }
 
 # 1. Analizar estado actual

@@ -105,3 +105,29 @@ Es greedy porque en el estado actual (viendo la persona con más peso), en busca
 
 """
 
+# CORRECCION:
+
+def evacuacion(pesos, C):
+    pesos_ord = sorted(pesos)
+    izq, der = 0, len(pesos_ord) - 1
+    botes = []
+    while izq <= der:
+        if izq < der and pesos_ord[izq] + pesos_ord[der] <= C:
+            botes.append((pesos_ord[izq], pesos_ord[der]))
+            izq += 1
+        else:
+            botes.append((pesos_ord[der],))
+        der -= 1
+    return botes
+
+
+
+
+"""
+Justificacion Optimalidad:
+
+
+
+
+
+"""
