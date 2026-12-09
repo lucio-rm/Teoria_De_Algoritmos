@@ -26,9 +26,9 @@ mis_notas = {
     "Greedy": "B",
     "Backtracking": "R",
     "Programación Dinámica": "B=",
-    "Programación Lineal": "M",
+    "Programación Lineal": "B=",
     "Flujo": "B",
-    "Reducciones": "B"
+    "Reducciones": "R"
 }
 
 # 1. Analizar estado actual
